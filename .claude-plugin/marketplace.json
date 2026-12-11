@@ -4,20 +4,21 @@
     "name": "wsx5031060310guy"
   },
   "metadata": {
-    "description": "Agent skills that show where popular libraries read the same CSV, .env file, cron expression or date string differently",
-    "version": "1.0.0"
+    "description": "Agent skills that show where popular libraries read the same CSV, .env file, cron expression, date string or email address differently",
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "twinread",
-      "description": "Four skills: csv-twinread (pandas vs DuckDB), env-twinread (.env parsers), cron-twinread (cron libraries), date-twinread (Python and JavaScript date parsers)",
+      "description": "Five skills: csv-twinread (pandas vs DuckDB), env-twinread (.env parsers), cron-twinread (cron libraries), date-twinread (Python and JavaScript date parsers), email-twinread (Python and JavaScript email validators)",
       "source": "./",
       "strict": false,
       "skills": [
         "./skills/csv-twinread",
         "./skills/env-twinread",
         "./skills/cron-twinread",
-        "./skills/date-twinread"
+        "./skills/date-twinread",
+        "./skills/email-twinread"
       ]
     }
   ]
