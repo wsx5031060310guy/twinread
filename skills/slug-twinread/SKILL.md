@@ -54,7 +54,7 @@ Exit codes: `0` everything agrees with no empty slug or collision, `1` some titl
 The tool does not say which library is right: transliterating or keeping non-Latin text are both valid choices. Pick one deliberately, then:
 
 - Before a migration, produce an old-to-new URL mapping (`--json` on the full title list) and add redirects for every changed slug.
-- Configure the docs site's slugify explicitly instead of relying on defaults, for example MkDocs `toc` with `slugify: markdown.extensions.toc.slugify_unicode` or `pymdownx.slugs.slugify(case="lower")`, and choose the setting whose results match the target site.
+- Configure the docs site's slugify explicitly instead of relying on defaults, for example MkDocs `toc` with `slugify: !!python/name:markdown.extensions.toc.slugify_unicode` or `slugify: !!python/object/apply:pymdownx.slugs.slugify {kwds: {case: lower}}` (a plain dotted name without the `!!python/` tag is read as text and the build fails), and choose the setting whose results match the target site.
 - Give important headings a custom id so their anchors survive tool changes.
 - Avoid headings on the same page that differ only in punctuation or case: they collide and get position-dependent suffixes.
 - Do not link externally to MkDocs' default `_1`, `_2` anchors; they shift when headings are added.

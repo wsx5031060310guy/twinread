@@ -28,7 +28,7 @@ The same `.env` line can give each tool a different value, and none of them rais
 
    If `env-twinread` is not installed, run `uvx env-twinread .env --json`.
 
-   Pass `--parsers python-dotenv,compose` to compare only the tools this project actually uses. Parsers that are not installed are listed under `skipped`; say so in your report instead of treating them as agreeing.
+   Pass `--parsers python-dotenv,compose` to compare only the tools this project actually uses. Parsers that are not installed have `"status": "skipped"` under `parsers` in the JSON; say so in your report instead of treating them as agreeing.
 
 2. Read the exit code:
 
