@@ -26,7 +26,7 @@ uvx slug-twinread '<title>'
 - To include the JavaScript libraries (slugify, @sindresorhus/slugify, github-slugger, markdown-it-anchor, mdit-vue), either run from a project folder that already has those packages installed (that copy is used first, so you test what the project ships), or run `uvx slug-twinread --install-js` once to install pinned versions into a cache folder. Node.js must be on PATH. Missing ones are listed under `skipped:` with the reason.
 - For a migration, compare only the two sides with `--libs`, for example `--libs django,@sindresorhus/slugify` or `--libs python-markdown,mdit-vue`. Names: url `python-slugify`, `django`, `django-unicode`, `slugify`, `slugify-strict`, `@sindresorhus/slugify`; anchor `python-markdown`, `python-markdown-unicode`, `pymdownx`, `pymdownx-lower`, `github-slugger`, `markdown-it-anchor`, `mdit-vue`. The mode follows from the names; do not mix the two groups.
 - A list of titles: `--file titles.txt` (one per line) or `--file -` for stdin. Leading and trailing spaces are kept on purpose.
-- `--json` for machine-readable output, for example to build an old-to-new mapping.
+- `--json` for machine-readable output, for example to build an old-to-new mapping. Read `libraries[].status` for skipped libraries and `inputs[].results`, `inputs[].empty`, `inputs[].collisions` and `inputs[].notes` for each title. There is no top-level `skipped` field.
 
 Quote titles in the shell (`'C++ / C# 範例'`).
 

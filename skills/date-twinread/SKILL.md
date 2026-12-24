@@ -18,14 +18,14 @@ description: Check how a date string is read by Python (fromisoformat, dateutil,
 
 ## How to run
 
-```
-uvx date-twinread '<string>' --tz <the user's time zone>
+```bash
+uvx date-twinread '<string>' --tz <IANA time zone>
 ```
 
 - `--tz` takes an IANA name such as `Asia/Taipei` or `America/New_York`; it only adds a second display of fixed moments in that zone. Use the user's zone, not the machine's.
 - The JavaScript parsers need Node.js and the `dayjs`, `luxon` and `date-fns` libraries. Run `uvx date-twinread --install-js` once first, or run the command from a project folder that already has those libraries installed (the project's own versions are preferred).
 - Many strings: one per line in a file, `uvx date-twinread --file dates.txt` (or `--file -` for stdin).
-- Add `--json` for machine-readable output; `--libs Date,fromisoformat` to limit the parsers.
+- Add `--json` for machine-readable output; `--libs Date,fromisoformat` to limit the parsers (case-sensitive names: `fromisoformat`, `dateutil`, `pandas`, `Date`, `dayjs`, `luxon`, `date-fns`).
 
 ## Reading the result
 

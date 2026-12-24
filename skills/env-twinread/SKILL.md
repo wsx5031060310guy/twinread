@@ -22,24 +22,24 @@ The same `.env` line can give each tool a different value, and none of them rais
 
 1. Run it on the real file, from the project directory (so it finds the project's own npm `dotenv`):
 
-   ```sh
+   ```bash
    env-twinread .env --json
    ```
 
    If `env-twinread` is not installed, run `uvx env-twinread .env --json`.
 
-   Pass `--parsers python-dotenv,compose` to compare only the tools this project actually uses. Parsers that are not installed have `"status": "skipped"` under `parsers` in the JSON; say so in your report instead of treating them as agreeing.
+   Pass `--libs python-dotenv,compose` to compare only the tools this project actually uses (names: `python-dotenv`, `node`, `dotenv`, `compose`, `kubectl`). If npm `dotenv` is skipped because it is not installed, run `uvx env-twinread --install-js` once (needs npm). Parsers that are not installed have `"status": "skipped"` in `libraries[]` in the JSON; say so in your report instead of treating them as agreeing.
 
 2. Read the exit code:
 
    | Code | Meaning |
    |---|---|
    | 0 | Every parser that ran read every key the same way. |
-   | 1 | Some keys differ, or a parser could not read the file at all (see `parsers.<name>.status` in JSON). |
+   | 1 | Some keys differ, or a parser could not read the file at all (`libraries[].status` is `error` in JSON). |
    | 2 | Fewer than two parsers could run, so nothing was compared. |
-   | 3 | File not found or bad arguments. |
+   | 3 | File not found, bad arguments, or `--install-js` failed. |
 
-3. In JSON, `keys[].groups` shows which parsers agree for each key. Group `A` is the largest; every other group has a `kind` that says how it differs from `A`. Skipped or failed parsers appear in `parsers` with a `status` and `reason`; `skipped` and `failed` are headings in the text report, not top-level JSON fields.
+3. In JSON, `keys[].groups` shows which parsers agree for each key that is read differently; keys read the same way are not listed. Group `A` is the largest; every other group has a `kind` that says how it differs from `A`. Skipped parsers appear in `libraries[]` with `status` `skipped` and a `reason`, failed ones with `status` `error` and an `error` message; `skipped` and `failed` are headings in the text report, not top-level JSON fields.
 
 4. Fix the file, then run again until the parsers this project uses agree:
 
@@ -52,6 +52,8 @@ The same `.env` line can give each tool a different value, and none of them rais
    | `whitespace` | Trailing spaces were kept | Delete them |
    | `backslashes`, `backticks`, `dollar_escape` | Escape rules differ | Avoid `\"`, backticks and `$$` in shared files |
    | `absent` / `extra` | Some parsers skip the line or key | Use plain `KEY=value` lines; no `export`, `:` or duplicate keys if kubectl reads the file |
+   | `no_value` / `has_value` | Some parsers read the key as having no value at all, others give it one | Write `KEY=value`, or `KEY=` for an empty value |
+   | `other` | The values differ in some other way | Compare the actual strings with `--show-values` (see step 5) |
 
    No single spelling satisfies every parser: quoting fixes Node and npm dotenv but kubectl then keeps the quotes. Choose the fix for the parsers this project uses.
 
@@ -59,6 +61,6 @@ The same `.env` line can give each tool a different value, and none of them rais
 
 ## Report to the user
 
-For each differing key, list the key, its line, which parsers read it differently and the `kind`, plus the fix you applied or recommend. Do not include values. Include the parser versions from `parsers`, because results change between versions.
+For each differing key, list the key, its line, which parsers read it differently and the `kind`, plus the fix you applied or recommend. Do not include values. Include the parser versions from `libraries[].version`, because results change between versions.
 
 Exit code 0 only means the parsers that ran agree. It does not mean the values are correct, and skipped parsers were not checked.
