@@ -10,7 +10,7 @@ pandas and DuckDB read the same CSV differently, and neither raises an error. Fo
 - pandas drops the leading zero in a ZIP code like `02134`.
 - pandas turns a large ID into a rounded float when its column has a blank cell.
 
-`twinread` reads the file with both engines on their default settings and reports every column where they disagree.
+`csv-twinread` reads the file with both engines on their default settings and reports every column where they disagree.
 
 ## When to run it
 
@@ -22,11 +22,11 @@ pandas and DuckDB read the same CSV differently, and neither raises an error. Fo
 
 1. Run it on the real input file, in the environment the code runs in:
 
-   ```sh
-   twinread path/to/file.csv --json
+   ```bash
+   csv-twinread path/to/file.csv --json
    ```
 
-   If `twinread` is not installed, run `uvx csv-twinread path/to/file.csv --json` instead. Note that `uvx` uses the newest pandas and DuckDB, not the project's versions.
+   If `csv-twinread` is not installed, run `uvx csv-twinread path/to/file.csv --json` instead. Note that `uvx` uses the newest pandas and DuckDB, not the project's versions.
 
 2. Read the exit code:
 
@@ -58,4 +58,4 @@ List each `value` or `missing` column with:
 
 Include the pandas and DuckDB versions from `versions`. Results change between versions.
 
-Do not tell the user the data is clean just because the exit code is 0. twinread only compares the two engines. Both can change the text the same way, for example both reading `007` as `7`.
+Do not tell the user the data is clean just because the exit code is 0. csv-twinread only compares the two engines. Both can change the text the same way, for example both reading `007` as `7`.
