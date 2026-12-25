@@ -15,6 +15,12 @@ Runs the same email address through up to eight validators with their default se
 - Importing an existing member or customer list into a system with a stricter validator.
 - A bug report says "a valid address was rejected", or "the form accepted it, then the server said invalid".
 
+## Supported input and limits
+
+- **Readers compared:** `email-validator`, `pydantic`, `django`, `validator`, `zod`, `yup`, `joi`, `html5`
+- **Input:** One or more email addresses, as arguments or one per line with `--file`.
+- **Limits:** Syntax only: no DNS, MX or SMTP checks. Default settings only. `html5` is the rule from the HTML standard, not a real browser. A CSV column must be extracted first.
+
 ## How to run
 
 ```bash
