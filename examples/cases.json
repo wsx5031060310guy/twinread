@@ -1,0 +1,47 @@
+{
+  "cases": [
+    {
+      "tool": "csv-twinread",
+      "version": "0.2.1",
+      "args": ["csv-twinread/stores.csv"],
+      "exit_code": 1,
+      "contains": ["zip", "raw='02134'", "region", "raw='NA'"]
+    },
+    {
+      "tool": "env-twinread",
+      "version": "0.2.1",
+      "args": ["--libs", "python-dotenv,node", "env-twinread/service.env"],
+      "requires": "node",
+      "exit_code": 1,
+      "contains": ["INVITE_URL", "value stops at '#'", "1 of 2 keys read differently"]
+    },
+    {
+      "tool": "cron-twinread",
+      "version": "0.3.1",
+      "args": ["--libs", "croniter,apscheduler", "--from", "2026-01-01T00:00:00Z", "--file", "cron-twinread/schedules.txt"],
+      "exit_code": 1,
+      "contains": ["DIFF  0 0 1 * MON", "Mon 2026-01-05 00:00", "Mon 2026-06-01 00:00"]
+    },
+    {
+      "tool": "date-twinread",
+      "version": "0.2.2",
+      "args": ["--libs", "fromisoformat,dateutil,pandas", "--file", "date-twinread/dates.txt"],
+      "exit_code": 1,
+      "contains": ["DIFF  03/04/2026", "Wed 2026-03-04", "fromisoformat  -- rejects it"]
+    },
+    {
+      "tool": "email-twinread",
+      "version": "0.2.1",
+      "args": ["--libs", "email-validator,pydantic,django", "--file", "email-twinread/emails.txt"],
+      "exit_code": 1,
+      "contains": ["DIFF  user@localhost", "accepted by 1 of 3", "accepted: django"]
+    },
+    {
+      "tool": "slug-twinread",
+      "version": "0.1.2",
+      "args": ["--libs", "python-slugify,django", "--file", "slug-twinread/titles.txt"],
+      "exit_code": 1,
+      "contains": ["tai-wan-ai-gong-ju-2026  <- python-slugify", "ai-2026  <- django"]
+    }
+  ]
+}
