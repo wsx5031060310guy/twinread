@@ -22,6 +22,10 @@ uvx email-twinread 'a..b@example.com'
 uvx slug-twinread '台灣 AI 工具 2026'
 ```
 
+[`examples/`](examples/) has a small input file for each tool, with the problem it causes and the fix. `python3 examples/verify.py` runs all six and checks the results.
+
+[Run twinread in CI](docs/ci.md) has pinned setups for GitHub Actions, GitLab CI, pre-commit and a plain shell script.
+
 Exit code 1 means the readers disagree, so the tools work as CI checks; `--json` gives a machine-readable report. Three details: csv-twinread does not count type-only differences, env-twinread also exits 1 when a parser fails on the file but at least two others read it, and slug-twinread also exits 1 for an empty slug or a collision, even if every library agrees. See each tool's README for the other exit codes, options and limits.
 
 ## Supported input and limits
