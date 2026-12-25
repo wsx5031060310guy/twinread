@@ -16,6 +16,12 @@ description: Check how a date string is read by Python (fromisoformat, dateutil,
 - A timestamp with microseconds (`.123456`) is going to be read by JavaScript.
 - A bug report says "it is right on my machine, but users see the day before / after".
 
+## Supported input and limits
+
+- **Readers compared:** `fromisoformat`, `dateutil`, `pandas`, `Date`, `dayjs`, `luxon`, `date-fns`
+- **Input:** One or more date strings, as arguments or one per line with `--file`.
+- **Limits:** Default parsing only, no format strings. A time without a date in HH:MM form, such as `10:30`, is a usage error (exit code 3).
+
 ## How to run
 
 ```bash
@@ -40,7 +46,7 @@ Each string is `SAME` (every parser agrees, including "rejected by every parser"
 
 Each non-A group says how it differs from A: `rejects it`, `accepts it where A rejects`, `same time, but only to the millisecond`, `same clock time, different time zone`, `reads a different date or time`. `note:` lines name the risky part of the string.
 
-Exit codes: `0` all strings read the same; `1` at least one string read differently; `2` fewer than 2 parsers available (install Node / the libraries); `3` usage error or `--install-js` failed.
+Exit codes: `0` all strings read the same; `1` at least one string read differently; `2` fewer than 2 parsers available (install Node / the libraries); `3` usage error (including a time without a date) or `--install-js` failed.
 
 ## How to fix what it finds
 

@@ -16,6 +16,12 @@ Runs the same titles through up to six URL slug functions or seven Markdown head
 - Titles are Chinese, Japanese, Korean, Greek, Cyrillic, Arabic or contain emoji or symbols: these are where libraries disagree most, and where some return an empty slug.
 - Switching slug packages, changing the MkDocs `toc` `slugify` setting, or upgrading any of these libraries.
 
+## Supported input and limits
+
+- **Readers compared:** URL slugs: `python-slugify`, `django`, `django-unicode`, `slugify`, `slugify-strict`, `@sindresorhus/slugify`. Heading anchors: `python-markdown`, `python-markdown-unicode`, `pymdownx`, `pymdownx-lower`, `github-slugger`, `markdown-it-anchor`, `mdit-vue`
+- **Input:** One or more titles, as arguments or one per line with `--file`, or the ATX headings of one Markdown file with `--markdown`.
+- **Limits:** URL slugs and heading anchors cannot be mixed in one run. Default settings and the listed variants only. Setext headings, HTML headings and custom ids (`{#id}`) are not supported. GitHub, Docusaurus and VitePress anchors are approximations, not full builds.
+
 ## How to run
 
 ```bash

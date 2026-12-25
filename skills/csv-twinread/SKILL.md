@@ -18,6 +18,12 @@ pandas and DuckDB read the same CSV differently, and neither raises an error. Fo
 - Before you trust IDs, codes or counts loaded from a CSV you did not create.
 - When results from the two engines, or from before and after a migration, do not match.
 
+## Supported input and limits
+
+- **Readers compared:** `pandas`, `duckdb`
+- **Input:** One CSV file per run: UTF-8, comma-separated, with a header row.
+- **Limits:** Default reads only, not your own `read_csv` arguments. Other delimiters or uneven rows may only be reported as a structure problem. Both engines are required, and each loads the whole file into memory.
+
 ## Steps
 
 1. Run it on the real input file, in the environment the code runs in:
@@ -33,13 +39,13 @@ pandas and DuckDB read the same CSV differently, and neither raises an error. Fo
    | Code | Meaning |
    |---|---|
    | 0 | The engines agree on every value. `type`-only differences are allowed. |
-   | 1 | Some columns differ. |
+   | 1 | Some columns differ in `value` or `missing` cells, or the column names differ (see `structure.problems`). |
    | 2 | The engines could not be compared. Read `structure.problems` and the two `error` fields. |
-   | 3 | File not found or bad arguments. |
+   | 3 | File not found or not a regular file, pandas or DuckDB not installed, or bad arguments. |
    | 4 | Output failed; the report was not written successfully. |
 
 3. In the JSON report, inspect `columns`. For each column whose `kind` is `value` or `missing`, look at `first`:
-   - `raw` is the text in the file.
+   - `raw` is the text in the file, or `null` if it could not be matched to the row (for example, in a gzip-compressed CSV).
    - `pandas` and `duckdb` are string representations of what each engine read (or `null` for a missing value), not the original typed values.
 
    Decide which engine is right **by comparing against `raw`**, not by trusting either engine. Run again with `--all --json` when you need every differing cell in `columns[].cells`; without `--all`, that field is `null`.

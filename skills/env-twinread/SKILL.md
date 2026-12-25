@@ -18,6 +18,12 @@ The same `.env` line can give each tool a different value, and none of them rais
 - A secret works locally but fails in a container, or the reverse.
 - Before replacing `require("dotenv").config()` with `node --env-file`.
 
+## Supported input and limits
+
+- **Readers compared:** `python-dotenv`, `node`, `dotenv`, `compose`, `kubectl`
+- **Input:** One `.env` file per run.
+- **Limits:** Parsers that are not installed are skipped; npm `dotenv` can be added with `--install-js`. `docker run --env-file` and the shell's `source .env` are not run.
+
 ## Steps
 
 1. Run it on the real file, from the project directory (so it finds the project's own npm `dotenv`):
@@ -34,9 +40,9 @@ The same `.env` line can give each tool a different value, and none of them rais
 
    | Code | Meaning |
    |---|---|
-   | 0 | Every parser that ran read every key the same way. |
-   | 1 | Some keys differ, or a parser could not read the file at all (`libraries[].status` is `error` in JSON). |
-   | 2 | Fewer than two parsers could run, so nothing was compared. |
+   | 0 | At least two parsers ran, and all of them read every key the same way. |
+   | 1 | At least two parsers read the file, and some keys differ or another parser could not read the file at all (`libraries[].status` is `error` in JSON). |
+   | 2 | Fewer than two parsers could read the file (the others were skipped or failed), so nothing was compared. |
    | 3 | File not found, bad arguments, or `--install-js` failed. |
 
 3. In JSON, `keys[].groups` shows which parsers agree for each key that is read differently; keys read the same way are not listed. Group `A` is the largest; every other group has a `kind` that says how it differs from `A`. Skipped parsers appear in `libraries[]` with `status` `skipped` and a `reason`, failed ones with `status` `error` and an `error` message; `skipped` and `failed` are headings in the text report, not top-level JSON fields.
